@@ -1,0 +1,81 @@
+# netpentest configuration
+# ===========================================================================
+# Timeouts (seconds)
+cmd_timeout: 300        # generic external command timeout
+nmap_timeout: 420       # per-service nmap NSE run timeout
+host_timeout: "4m"      # nmap --host-timeout
+
+# Throughput / safety
+nmap_max_rate: 500      # nmap --max-rate (packets/sec) — keep modest on prod nets
+threads: 10             # concurrent module tasks
+allow_sudo: true        # network-scope modules may prepend `sudo -n` for raw sockets
+
+# Credential testing is OFF by default. Enable with --creds on the CLI.
+# When enabled it uses small, throttled, lockout-aware wordlists below.
+creds: false
+
+# ---- Credential / community wordlists (relative to project root) ----------
+creds_file_ftp: config/creds/ftp-default.txt
+creds_file_ssh: config/creds/ssh-default.txt
+creds_file_telnet: config/creds/telnet-default.txt
+creds_file_vnc: config/creds/vnc-passwords.txt
+snmp_community_file: config/creds/snmp-communities.txt
+
+# ===========================================================================
+# Network-scope checks (LLMNR/NBT-NS/mDNS + IPv6/mitm6). VALIDATION ONLY —
+# passive observation, never active poisoning. Require root and an interface.
+# Enable with --net-attacks and pass --interface/-I (and optionally --subnet).
+# ---------------------------------------------------------------------------
+net_attacks: false
+interface: ""           # e.g. eth0 / en0 — set via --interface
+subnet: ""              # e.g. 10.0.0.0/24 — display/scope label
+net_capture_seconds: 60 # how long passive sniffers listen
+
+# ===========================================================================
+# Directory / content fuzzing on web services (ffuf preferred, feroxbuster fb)
+# Enabled by default but bounded and rate-limited. Disable with --no-fuzz.
+# ---------------------------------------------------------------------------
+dirfuzz: true
+dirfuzz_wordlist: config/wordlists/dirfuzz-common.txt   # installer points this at SecLists if present
+dirfuzz_rate: 60        # requests/sec cap
+dirfuzz_threads: 20
+dirfuzz_timeout: 8
+dirfuzz_max_time: 180   # per-target wall-clock cap (seconds)
+dirfuzz_extensions: ""  # e.g. "php,txt,bak" — empty = directories/files as-is
+dirfuzz_match_codes: "200,204,301,302,307,401,403,405,500"
+
+# ===========================================================================
+# Nuclei — runs ONLY the curated template set (tools/curate_nuclei_templates.py).
+# Enabled by default for discovered HTTP targets. Disable with --no-nuclei.
+# ---------------------------------------------------------------------------
+nuclei: true
+nuclei_templates_dir: ""   # empty => auto: $NETPENTEST_HOME/nuclei-templates/curated
+nuclei_rate_limit: 100     # requests/sec cap
+nuclei_concurrency: 25
+nuclei_timeout: 8
+nuclei_run_timeout: 1800   # overall nuclei phase timeout (seconds)
+nuclei_interactsh: false   # keep OOB infra off for internal engagements
+nuclei_exclude_ids: ""     # extra comma-separated template IDs to exclude
+
+# ===========================================================================
+# AI advisor (OPT-IN). Bring your own LLM API key and Netrik will turn the scan
+# results + findings into prioritized, detection-oriented test-case suggestions,
+# attack-path hypotheses, and CVE leads. OFF unless you pass --ai / --ai-only
+# (CLI) or use the dashboard "AI Advisor".
+#
+# PRIVACY: a hosted provider (claude/openai) receives IPs, ports, service/version
+# banners, and existing finding text. To keep engagement data on-prem, point it
+# at a local OpenAI-compatible server (Ollama / LM Studio / vLLM):
+#     ai_provider: openai-compatible
+#     ai_base_url: http://localhost:11434/v1
+#     ai_model:    llama3.1:8b
+# The API KEY is NEVER read from this file — supply it via --ai-key or the
+# ANTHROPIC_API_KEY / OPENAI_API_KEY / NETRIK_AI_KEY environment variable.
+# ---------------------------------------------------------------------------
+ai_provider: claude        # claude | openai | openai-compatible
+ai_model: ""               # "" => provider default (claude-opus-4-8 / gpt-4o)
+ai_base_url: ""            # required for openai-compatible/local endpoints
+ai_max_tokens: 12000       # response budget
+ai_timeout: 240            # per-request timeout (seconds)
+ai_max_services: 400       # cap services sent (bounds request size + data egress)
+ai_max_findings: 120       # cap findings sent

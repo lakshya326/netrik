@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netrik — dashboard</title>
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="/">
+    <img class="logo" src="/static/logo.png" alt="Netrik">
+    <span class="wm"><span class="wordmark">Netrik</span><span class="tagline">see beyond the network</span></span>
+  </a>
+  <a class="btn btn-ghost btn-sm" href="/">← workspaces</a>
+  <span id="wsTitle" class="mono" style="font-weight:700"></span>
+  <span id="statusPill"></span>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" id="themeBtn">◐ Theme</button>
+  <a class="btn btn-ghost btn-sm" id="reportLink" href="#">Full report ↗</a>
+  <a class="btn btn-ghost btn-sm" id="dlMd" href="#">report.md</a>
+  <a class="btn btn-ghost btn-sm" id="dlJson" href="#">findings.json</a>
+</div>
+
+<div class="container">
+  <div id="runBanner" class="banner warn hidden"></div>
+
+  <div class="overview" id="overview"><div class="spinner"></div></div>
+
+  <div class="tabbar">
+    <div class="tab active" data-tab="services">Services Open</div>
+    <div class="tab" data-tab="hosts">Hosts</div>
+    <div class="tab" data-tab="findings">Findings <span id="fCount" class="badge-count">0</span></div>
+    <div class="tab" data-tab="coverage">Coverage</div>
+    <div class="tab" data-tab="ai">✦ AI Advisor</div>
+  </div>
+
+  <!-- filters (shared) -->
+  <div class="filters" id="filters">
+    <input class="search" id="fSearch" placeholder="search service, IP, product, finding…">
+    <select id="fIp"><option value="">All IPs</option></select>
+    <select id="fService"><option value="">All services</option></select>
+    <select id="fPort"><option value="">All ports</option></select>
+    <select id="fSeverity">
+      <option value="">All severities</option>
+      <option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Info</option>
+    </select>
+    <a href="#" class="clearf" id="clearFilters">clear filters</a>
+  </div>
+
+  <!-- Services -->
+  <div class="panel active" id="panel-services">
+    <div class="tablewrap">
+      <table class="table" id="svcTable">
+        <thead><tr>
+          <th data-sort="name">Service</th><th data-sort="ip">IP</th>
+          <th data-sort="port">Port</th><th data-sort="proto">Proto</th>
+          <th data-sort="banner">Product / Version</th>
+          <th data-sort="findings" class="num">Findings</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="muted" id="svcCount" style="margin-top:8px"></div>
+  </div>
+
+  <!-- Hosts -->
+  <div class="panel" id="panel-hosts">
+    <p class="muted" style="margin-top:0">Click a host to see all its findings. Border colour = highest severity.</p>
+    <div class="hostmap" id="hostMap"></div>
+  </div>
+
+  <!-- Findings -->
+  <div class="panel" id="panel-findings">
+    <div class="f-toolbar" id="fToolbar"></div>
+    <div id="findingList"></div>
+  </div>
+
+  <!-- Coverage -->
+  <div class="panel" id="panel-coverage">
+    <p class="muted">Ports/checks not tested (tool missing, no data returned, or unmatched). Gaps are never silent.</p>
+    <div class="tablewrap"><table class="table" id="covTable">
+      <thead><tr><th>Target</th><th>Reason</th></tr></thead><tbody></tbody>
+    </table></div>
+  </div>
+
+  <!-- AI Advisor -->
+  <div class="panel" id="panel-ai">
+    <div class="ai-form">
+      <div class="ai-egress" id="aiEgress">
+        <b>Bring-your-own-key AI advisor.</b> Netrik sends this workspace's open
+        services, banners and existing findings to the provider you pick and asks
+        for prioritized, detection-oriented test cases, attack-path ideas and CVE
+        leads. <b>A hosted provider (Claude/OpenAI) receives that scan data.</b>
+        To keep everything on-prem, choose <i>Local / OpenAI-compatible</i> and
+        point it at a local model. Your API key is used for the single request
+        and is never stored on disk or in any report.
+      </div>
+      <div class="ai-row">
+        <label>Provider
+          <select id="aiProvider">
+            <option value="claude">Claude (Anthropic)</option>
+            <option value="openai">OpenAI (GPT)</option>
+            <option value="openai-compatible">Local / OpenAI-compatible</option>
+          </select>
+        </label>
+        <label>Model <input id="aiModel" placeholder="default: claude-opus-4-8"></label>
+        <label id="aiBaseWrap" class="hidden">Base URL
+          <input id="aiBase" placeholder="http://localhost:11434/v1"></label>
+      </div>
+      <div class="ai-row">
+        <label class="grow" id="aiKeyWrap">API key
+          <input id="aiKey" type="password" autocomplete="off"
+                 placeholder="ANTHROPIC_API_KEY / OPENAI_API_KEY — not stored"></label>
+      </div>
+      <div class="ai-row ai-actions">
+        <button class="btn" id="aiPreview">Preview data sent</button>
+        <button class="btn btn-primary" id="aiRun">✦ Analyze scan</button>
+        <a class="btn btn-ghost btn-sm hidden" id="aiDl" href="#">download .md</a>
+        <span class="muted" id="aiHint"></span>
+      </div>
+    </div>
+    <div id="aiResult"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/common.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

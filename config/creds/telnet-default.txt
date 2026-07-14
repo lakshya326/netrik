@@ -1,0 +1,10 @@
+admin:admin
+admin:password
+admin:1234
+root:root
+root:admin
+cisco:cisco
+user:user
+guest:guest
+support:support
+admin:

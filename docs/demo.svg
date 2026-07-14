@@ -1,0 +1,95 @@
+<svg viewBox="0 0 820 484" width="820" height="484" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-label="Netrik terminal demo: scanning an internal network then generating AI test-case suggestions">
+  <title>Netrik — see beyond the network</title>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F80ED"/>
+      <stop offset="1" stop-color="#00C8FF"/>
+    </linearGradient>
+    <style>
+      .t   { font-size: 13.5px; fill: #F8FAFC; white-space: pre; }
+      .mut { fill: #94A3B8; }
+      .acc { fill: #2F80ED; }
+      .cy  { fill: #00C8FF; }
+      .ok  { fill: #00C853; }
+      .crit{ fill: #FF3D57; }
+      .high{ fill: #FF8A5B; }
+      .med { fill: #FFB300; }
+      .low { fill: #4FC3F7; }
+      .b   { font-weight: 700; }
+      g.rev { opacity: 0; }
+      .s0 { animation: k0 14s infinite; }
+      .s1 { animation: k1 14s infinite; }
+      .s2 { animation: k2 14s infinite; }
+      .s3 { animation: k3 14s infinite; }
+      .s4 { animation: k4 14s infinite; }
+      .s5 { animation: k5 14s infinite; }
+      .s6 { animation: k6 14s infinite; }
+      .s7 { animation: k7 14s infinite; }
+      @keyframes k0 { 0%,2.8%{opacity:0} 3.6%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k1 { 0%,12.8%{opacity:0} 13.6%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k2 { 0%,22.1%{opacity:0} 22.9%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k3 { 0%,31.4%{opacity:0} 32.2%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k4 { 0%,40.7%{opacity:0} 41.5%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k5 { 0%,54.3%{opacity:0} 55.1%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k6 { 0%,63.6%{opacity:0} 64.4%,96%{opacity:1} 100%{opacity:0} }
+      @keyframes k7 { 0%,72.9%{opacity:0} 73.7%,96%{opacity:1} 100%{opacity:0} }
+      .cur { animation: blink 1.05s steps(1) infinite; }
+      @keyframes blink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+    </style>
+  </defs>
+
+  <!-- window -->
+  <rect x="1" y="1" width="818" height="482" rx="12" fill="#0B1220" stroke="#2a384f"/>
+  <!-- title bar -->
+  <rect x="1" y="1" width="818" height="38" rx="12" fill="#111827"/>
+  <rect x="1" y="26" width="818" height="13" fill="#111827"/>
+  <circle cx="22" cy="20" r="5.5" fill="#FF5F56"/>
+  <circle cx="42" cy="20" r="5.5" fill="#FFBD2E"/>
+  <circle cx="62" cy="20" r="5.5" fill="#27C93F"/>
+  <!-- compass-eye mark -->
+  <circle cx="360" cy="20" r="8" fill="none" stroke="url(#accent)" stroke-width="1.6"/>
+  <circle cx="360" cy="20" r="2.6" fill="#00C8FF"/>
+  <text x="378" y="24" class="t b" fill="url(#accent)" font-size="13">N E T R I K</text>
+  <text x="494" y="24" class="t mut" font-size="12">see beyond the network</text>
+  <!-- accent underline -->
+  <rect x="1" y="39" width="818" height="2" fill="url(#accent)" opacity="0.85"/>
+
+  <!-- body -->
+  <g class="rev s0"><text x="22" y="72" class="t"><tspan class="cy b">$ </tspan>./netrik -i corp-internal.gnmap --agents 8</text></g>
+
+  <g class="rev s1">
+    <text x="22" y="98"  class="t acc">   (( o ))   N E T R I K   ·  internal network service testing</text>
+    <text x="22" y="118" class="t mut">    \_//     detection / validation only — no exploits, no DoS</text>
+    <text x="22" y="138" class="t mut">  Hosts 5 · Open services 52 · Agents 8 · Cred-testing off (safe)</text>
+  </g>
+
+  <g class="rev s2">
+    <text x="22" y="162" class="t"><tspan class="cy">  [&gt;]</tspan> start  ftp:10.10.10.5:21   ssh:10.10.10.5:22   smb:10.10.10.5:445</text>
+    <text x="22" y="182" class="t"><tspan class="cy">  [&gt;]</tspan> start  redis:10.10.10.9:6379   http:10.10.10.9:80   ldap:.10:389</text>
+    <text x="22" y="202" class="t"><tspan class="ok">  [+]</tspan> done   smb    <tspan class="mut">Samba 4.3.11 — SMBv1 enabled, signing not required</tspan></text>
+  </g>
+
+  <g class="rev s3">
+    <text x="22" y="222" class="t"><tspan class="ok">  [+]</tspan> done   ftp    <tspan class="mut">vsftpd 2.3.4 — anonymous login permitted</tspan></text>
+    <text x="22" y="242" class="t"><tspan class="ok">  [+]</tspan> done   redis  <tspan class="mut">unauthenticated — INFO / CONFIG readable</tspan></text>
+  </g>
+
+  <g class="rev s4">
+    <text x="22" y="266" class="t mut">  ── report ────────────────────────────────────────────────────</text>
+    <text x="22" y="286" class="t">  27 findings  <tspan class="mut">→</tspan>  reports/20260711-153220/report.md</text>
+    <text x="22" y="306" class="t">  <tspan class="crit">Critical 5</tspan>   <tspan class="high">High 12</tspan>   <tspan class="med">Medium 7</tspan>   <tspan class="low">Low 3</tspan>   <tspan class="mut">Info 0</tspan></text>
+  </g>
+
+  <g class="rev s5"><text x="22" y="332" class="t"><tspan class="cy b">$ </tspan>./netrik ai -i corp-internal.gnmap   <tspan class="mut"># opt-in · bring-your-own key</tspan></text></g>
+
+  <g class="rev s6">
+    <text x="22" y="358" class="t acc">  ✦ AI Advisor   claude/claude-opus-4-8   ·   detection-oriented</text>
+    <text x="22" y="378" class="t">  <tspan class="mut">▸ priority</tspan> <tspan class="crit b">HIGH</tspan>  10.10.10.9  <tspan class="mut">unauthenticated Redis → foothold</tspan></text>
+  </g>
+
+  <g class="rev s7">
+    <text x="22" y="402" class="t">    test  Unauthenticated access  <tspan class="ok">(safe)</tspan></text>
+    <text x="22" y="422" class="t"><tspan class="cy">    $ redis-cli -h 10.10.10.9 -p 6379 INFO</tspan></text>
+    <text x="22" y="446" class="t"><tspan class="ok">  ✓</tspan> analysis → ai-analysis.md   <tspan class="mut">(key never stored)</tspan><tspan class="cur" fill="#00C8FF"> ▌</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+name: "Feature request"
+description: "Suggest an enhancement, a new test module, or another improvement to Netrik."
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an improvement to **Netrik** — *See Beyond the Network*.
+
+        Before filing, please [search existing issues](https://github.com/harsh-bothra/netrik/issues) to avoid duplicates.
+
+        > **Proposing a new test module?** A module is a single `modules/<name>.py` file that subclasses `BaseModule`
+        > (or `NetworkModule` for network-scope checks) and is auto-discovered by the registry. Please read
+        > **CONTRIBUTING.md** for the module contract (class attributes, the `run(self, service)` method, and the
+        > `self.finding(...)` helper) before opening the issue or a PR. Keep all proposals **detection/validation-only**
+        > and **non-destructive** — no exploit payloads, DoS, or state-changing operations.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem / motivation"
+      description: "What problem are you trying to solve? What is missing or painful today? (e.g. a service/port Netrik does not yet cover.)"
+      placeholder: "e.g. Netrik has no module for service X on port NNNN, which is common on internal networks."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Proposed solution"
+      description: "Describe the feature or module you would like. For a new module, list the target port(s), protocol, and the safe, read-only checks it would perform."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives considered"
+      description: "Other approaches, existing tools, or workarounds you have considered."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Request type"
+      options:
+        - "New service/network test module"
+        - "Improvement to an existing module"
+        - "Core engine (parsing, registry, concurrency, reporting)"
+        - "Nuclei / fuzzing integration"
+        - "Web dashboard"
+        - "CLI / launchers / install"
+        - "Documentation"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context"
+      description: "References (RFCs, NSE scripts, CWE/CVSS notes), example nmap output, or anything else that helps."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contributing
+    attributes:
+      label: "For new modules"
+      description: "Optional, only if this request proposes a new module."
+      options:
+        - label: "I have read CONTRIBUTING.md and understand the module contract (BaseModule/NetworkModule, run(), and the finding() helper)."
+          required: false
+
+  - type: checkboxes
+    id: authorized-use
+    attributes:
+      label: "Authorized use acknowledgement"
+      description: "Netrik is for authorized engagements only."
+      options:
+        - label: "I confirm I use Netrik only against systems I own or am explicitly authorized/contracted to test, and this request keeps Netrik detection-only and non-destructive."
+          required: true

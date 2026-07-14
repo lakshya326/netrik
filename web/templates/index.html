@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netrik — workspaces</title>
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Netrik — See Beyond the Network">
+<meta property="og:description" content="Precision network reconnaissance & internal pentest — from Nmap scan to client-ready PoC report.">
+<meta property="og:image" content="/static/og-image.png">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="/">
+    <img class="logo" src="/static/logo.png" alt="Netrik">
+    <span class="wm"><span class="wordmark">Netrik</span><span class="tagline">see beyond the network</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" id="themeBtn" title="Toggle theme">◐ Theme</button>
+  <button class="btn btn-primary" id="newWsBtn">+ New workspace</button>
+</div>
+
+<div class="container">
+  <section class="hero">
+    <img class="hero-logo" src="/static/logo.png" alt="">
+    <div class="hero-body">
+      <h1 class="hero-title">Netrik</h1>
+      <p class="hero-sub">See beyond the network — precision reconnaissance and internal
+        penetration testing, from an Nmap scan to a client-ready PoC report.</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+  </section>
+
+  <div class="linkrow" style="justify-content:space-between;margin:24px 0 4px">
+    <h2 style="margin:0">Workspaces</h2>
+    <span class="muted" style="font-size:13px">Upload a hosts file (nmap runs) or an Nmap
+      results file (<span class="mono">.gnmap/.nmap/.xml</span>, parsed directly).</span>
+  </div>
+  <div id="wsList" class="grid cards" style="margin-top:12px"></div>
+  <div id="empty" class="empty hidden">No workspaces yet. Click <b>+ New workspace</b> to begin.</div>
+</div>
+
+<!-- New workspace modal -->
+<div class="modal-bg" id="newWsModal">
+  <div class="modal">
+    <h2>New workspace</h2>
+    <div class="field">
+      <label>Workspace name</label>
+      <input type="text" id="wsName" placeholder="e.g. acme-internal-jul26" autocomplete="off">
+      <div class="muted" style="font-size:12px;margin-top:4px">Letters, digits, <span class="mono">_</span> and <span class="mono">-</span> only.</div>
+    </div>
+    <div id="wsErr" class="muted" style="color:var(--crit)"></div>
+    <div class="linkrow" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn btn-ghost" onclick="closeModal('newWsModal')">Cancel</button>
+      <button class="btn btn-primary" id="createWsBtn">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scan launcher modal -->
+<div class="modal-bg" id="scanModal">
+  <div class="modal">
+    <h2>Run scan — <span id="scanWsName" class="mono"></span></h2>
+    <div class="field">
+      <label>Input type</label>
+      <div class="radio-row">
+        <label><input type="radio" name="mode" value="nmap" checked> Nmap results file <span class="muted">(.gnmap/.nmap/.xml — skips nmap)</span></label>
+      </div>
+      <div class="radio-row">
+        <label><input type="radio" name="mode" value="hosts"> Hosts file <span class="muted">(runs nmap, then modules)</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label id="fileLabel">Nmap results file</label>
+      <input type="file" id="scanFile">
+    </div>
+    <div class="field hidden" id="portsField">
+      <label>Nmap ports <span class="muted">(optional — e.g. <span class="mono">1-1024</span>, <span class="mono">full</span> for -p-)</span></label>
+      <input type="text" id="ports" placeholder="top 1000 by default">
+    </div>
+    <div class="field">
+      <label>Options</label>
+      <div class="checks">
+        <label><input type="checkbox" id="optNuclei" checked> nuclei (curated)</label>
+        <label><input type="checkbox" id="optFuzz" checked> dir-fuzz web</label>
+        <label><input type="checkbox" id="optCreds"> credential tests</label>
+        <label><input type="checkbox" id="optNet"> network attacks</label>
+      </div>
+    </div>
+    <div class="field hidden" id="netField">
+      <label>Interface / subnet <span class="muted">(network attacks need root + interface)</span></label>
+      <div class="linkrow">
+        <input type="text" id="iface" placeholder="eth0" style="max-width:120px">
+        <input type="text" id="subnet" placeholder="10.0.0.0/24" style="max-width:180px">
+      </div>
+    </div>
+    <div id="scanErr" class="muted" style="color:var(--crit)"></div>
+    <div class="linkrow" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn btn-ghost" onclick="closeModal('scanModal')">Cancel</button>
+      <button class="btn btn-primary" id="startScanBtn">Start scan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/common.js"></script>
+<script src="/static/index.js"></script>
+</body>
+</html>

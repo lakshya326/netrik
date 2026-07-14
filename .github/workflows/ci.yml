@@ -1,0 +1,134 @@
+# Netrik CI — static/compile checks only.
+# This workflow NEVER runs nmap, launches a scan, or starts the dashboard;
+# it only compiles/lints the sources so broken code never lands on a branch.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: python (compile + lint)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Byte-compile all Python sources
+        # Hard-fails the build on any SyntaxError in the engine, modules,
+        # web dashboard, tools, or the entry point.
+        run: |
+          set -euo pipefail
+          python -m py_compile netpentest.py
+          python -m compileall -q core modules web tools
+
+      - name: Ruff lint (advisory only)
+        # Style feedback is informational — a dirty style report must not
+        # block the build, so this step never fails CI.
+        continue-on-error: true
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff || exit 0
+          ruff check . || true
+
+  shell:
+    name: shell (bash -n + shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Bash syntax check (bash -n)
+        # Hard-fails on any shell syntax error in the launchers/installers.
+        run: |
+          set -euo pipefail
+          files="run.sh netrik install.sh"
+          for f in scripts/*.sh; do
+            [ -e "$f" ] && files="$files $f"
+          done
+          for f in $files; do
+            if [ -f "$f" ]; then
+              echo "bash -n $f"
+              bash -n "$f"
+            fi
+          done
+
+      - name: ShellCheck (advisory only)
+        # Lint quality signal; never blocks the build.
+        continue-on-error: true
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y shellcheck || exit 0
+          fi
+          files="run.sh netrik install.sh"
+          for f in scripts/*.sh; do
+            [ -e "$f" ] && files="$files $f"
+          done
+          rc=0
+          for f in $files; do
+            if [ -f "$f" ]; then
+              echo "shellcheck $f"
+              shellcheck "$f" || rc=1
+            fi
+          done
+          exit $rc
+
+  go:
+    name: go (vet + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go/netrik-scan
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          # The fast scanner is stdlib-only (no go.sum); disable module
+          # caching so a missing lockfile can't make the job flaky.
+          cache: false
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go build
+        run: go build ./...
+
+  js:
+    name: js (node --check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax-check dashboard JavaScript
+        # Hard-fails on any JS parse error in the static assets.
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          found=0
+          for f in web/static/*.js; do
+            found=1
+            echo "node --check $f"
+            node --check "$f"
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No JavaScript files under web/static/ to check."
+          fi

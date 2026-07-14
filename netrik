@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+#
+# netrik — see beyond the network.
+# CLI entrypoint + persistent-session manager (survives SSH disconnects via
+# GNU screen) + fast discovery front-end.
+#
+set -uo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOGDIR="$HERE/logs"; mkdir -p "$LOGDIR"
+
+usage(){ cat <<'EOF'
+netrik — see beyond the network
+
+Scan (foreground):
+  ./netrik -i scan.gnmap [opts]         run a scan
+  ./netrik --agents 8 -i scan.gnmap     run across N isolated agent PROCESSES
+  ./netrik serve                        launch the web dashboard (:8650)
+  ./netrik discover <targets> [ports]   fast host/port discovery -> .gnmap
+  ./netrik ai -i scan.gnmap [opts]      AI advisor: LLM test-case suggestions
+  ./netrik --list-modules               list modules
+
+AI advisor (opt-in, bring-your-own key — sends scan data to your chosen LLM):
+  ./netrik ai -i scan.gnmap                         Claude (ANTHROPIC_API_KEY)
+  ./netrik ai -i scan.gnmap --ai-provider openai    OpenAI (OPENAI_API_KEY)
+  ./netrik ai -i scan.gnmap --ai-provider openai-compatible \
+             --ai-base-url http://localhost:11434/v1 --ai-model llama3.1:8b
+  ./netrik ai -i scan.gnmap --ai-dry-run            show what WOULD be sent
+  ./netrik -i scan.gnmap --ai                       run the scan THEN the advisor
+
+Persistent (keeps running if your SSH/terminal disconnects — uses GNU screen):
+  ./netrik screen <any netrik args>     run detached in a background session
+  ./netrik sessions                     list running netrik sessions
+  ./netrik attach [name]                attach to a session (Ctrl-A D to detach)
+  ./netrik logs [name]                  tail a session's log
+  ./netrik stop [name|all]              stop a session
+
+Examples:
+  ./netrik discover 10.0.0.0/24 top
+  ./netrik screen --agents 12 -i scan.gnmap --creds
+  ./netrik screen serve --host 0.0.0.0
+EOF
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  ""|-h|--help|help) usage; exit 0 ;;
+
+  screen)
+    shift
+    command -v screen >/dev/null 2>&1 || {
+      echo "[x] GNU screen not installed. Install: brew install screen  /  apt install screen"; exit 1; }
+    [ "$#" -gt 0 ] || { echo "[x] usage: ./netrik screen <netrik args>"; exit 1; }
+    ts="$(date +%Y%m%d-%H%M%S)"; sess="netrik-$ts"; log="$LOGDIR/$sess.log"
+    # Clean plain-text logs for non-web runs so the log + reattach stay readable.
+    extra=""
+    case "${1:-}" in serve|web) : ;; *) extra="--no-live" ;; esac
+    inner="cd $(printf '%q' "$HERE") && ./run.sh"
+    for a in "$@"; do inner+=" $(printf '%q' "$a")"; done
+    [ -n "$extra" ] && inner+=" $extra"
+    inner+=" 2>&1 | tee $(printf '%q' "$log")"
+    screen -dmS "$sess" bash -lc "$inner"
+    echo "[+] Launched detached session: $sess"
+    echo "    Attach : ./netrik attach $sess     (or: screen -r $sess ; detach with Ctrl-A D)"
+    echo "    Logs   : ./netrik logs $sess        ($log)"
+    echo "    Stop   : ./netrik stop $sess"
+    echo "    -> It keeps running even if you disconnect."
+    ;;
+
+  sessions)
+    echo "Running netrik sessions:"
+    screen -ls 2>/dev/null | grep -E "netrik-" || echo "  (none)"
+    ;;
+
+  attach)
+    name="${2:-}"
+    if [ -z "$name" ]; then
+      name="$(screen -ls 2>/dev/null | grep -oE 'netrik-[0-9-]+' | tail -1)"
+      [ -z "$name" ] && { echo "[x] no netrik sessions running. Try: ./netrik sessions"; exit 1; }
+    fi
+    exec screen -r "$name"
+    ;;
+
+  logs)
+    name="${2:-}"
+    if [ -z "$name" ]; then log="$(ls -t "$LOGDIR"/netrik-*.log 2>/dev/null | head -1)"
+    else log="$LOGDIR/${name%.log}.log"; fi
+    [ -n "${log:-}" ] && [ -f "$log" ] || { echo "[x] no log found. Try: ./netrik sessions"; exit 1; }
+    echo "[i] tailing $log  (Ctrl-C to stop tailing; the scan keeps running)"
+    exec tail -n +1 -f "$log"
+    ;;
+
+  stop)
+    name="${2:-}"
+    if [ "$name" = "all" ] || [ -z "$name" ]; then
+      screen -ls 2>/dev/null | grep -oE 'netrik-[0-9-]+' | while read -r s; do
+        screen -S "$s" -X quit && echo "[+] stopped $s"
+      done
+    else
+      screen -S "$name" -X quit && echo "[+] stopped $name" || echo "[x] no session named $name"
+    fi
+    ;;
+
+  discover)
+    shift
+    ds="$HERE/scripts/netrik-discover.sh"
+    [ -x "$ds" ] || [ -f "$ds" ] || { echo "[x] $ds not found (run install.sh)"; exit 1; }
+    exec bash "$ds" "$@"
+    ;;
+
+  ai)
+    # AI advisor over a scan file (no module sweep). Bring-your-own API key.
+    shift
+    exec "$HERE/run.sh" --ai-only "$@"
+    ;;
+
+  *)
+    exec "$HERE/run.sh" "$@"
+    ;;
+esac

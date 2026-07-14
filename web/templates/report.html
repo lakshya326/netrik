@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netrik — report</title>
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  html{scroll-behavior:smooth}
+
+  /* ── document shell ─────────────────────────────────────────── */
+  .report{max-width:940px;margin:22px auto;background:var(--panel);border:1px solid var(--border);
+    border-radius:16px;box-shadow:var(--shadow);padding:0}
+  .report .rp-body{padding:10px 52px 52px}
+  .report p{line-height:1.72;margin:.55em 0}
+  .rp-text{line-height:1.72}
+  .report h1{font-size:28px;margin:0}
+  .report h2{font-size:20px;margin:40px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:12px;scroll-margin-top:120px}
+  .report h3{font-size:15px;margin:22px 0 6px;color:var(--text)}
+  .rp-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;
+    font-family:var(--font-head);font-weight:800;font-size:15px;color:#fff;background:var(--grad);flex:none;
+    box-shadow:0 2px 8px rgba(47,128,237,.35)}
+
+  /* ── cover ──────────────────────────────────────────────────── */
+  .rp-cover{position:relative;text-align:center;padding:46px 40px 34px;border-radius:16px 16px 0 0;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(120% 130% at 100% 0%, rgba(0,200,255,.10), transparent 55%),
+      radial-gradient(120% 130% at 0% 100%, rgba(47,128,237,.15), transparent 55%),
+      var(--panel)}
+  .rp-cover::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+  .rp-cover img{width:74px;height:74px;filter:drop-shadow(0 4px 14px rgba(0,200,255,.28))}
+  .rp-wordmark{font-family:var(--font-head);font-weight:800;font-size:22px;letter-spacing:4px;margin:8px 0 12px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rp-cls{display:inline-block;border:1px solid var(--crit);color:var(--crit);background:var(--crit-bg);
+    padding:3px 13px;border-radius:20px;font-weight:800;font-size:11px;letter-spacing:2px}
+  .rp-title{font-size:29px;margin:16px 0 4px}
+  .rp-eng{color:var(--muted);margin:0;font-size:15px}
+  .rp-eng b{color:var(--text)}
+
+  .rp-overview{display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;justify-content:center;
+    margin:26px auto 2px;max-width:780px;text-align:left}
+  .rp-ov-card{flex:1;min-width:270px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;
+    padding:16px 18px;display:flex;align-items:center;gap:18px}
+  .rp-ov-card .donut{width:118px;height:118px}
+  .rp-ov-card .donut .center .big{font-size:26px}
+  .rp-posture{display:flex;flex-direction:column;gap:4px}
+  .rp-posture .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .rp-posture .val{font-size:24px;font-weight:800;line-height:1;text-transform:capitalize}
+  .rp-metatable{flex:1;min-width:260px;display:flex;align-items:center}
+  .rp-metatable .kv{margin:0;width:100%}
+
+  /* ── section nav ────────────────────────────────────────────── */
+  .rp-nav{position:sticky;top:54px;z-index:8;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+    padding:12px 40px;background:var(--panel);border-bottom:1px solid var(--border)}
+  .rp-nav a{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--border);
+    background:var(--panel2);padding:5px 12px;border-radius:20px;white-space:nowrap}
+  .rp-nav a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+
+  /* ── callout ────────────────────────────────────────────────── */
+  .rp-callout{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--panel2);
+    border-radius:10px;padding:13px 16px;margin:14px 0;line-height:1.6}
+  .rp-callout.critical{border-left-color:var(--crit)}
+  .rp-callout.high{border-left-color:var(--high)}
+  .rp-callout.elevated{border-left-color:var(--med)}
+  .rp-callout.moderate{border-left-color:var(--low)}
+  .rp-toplist{margin:6px 0 0;padding-left:22px}
+  .rp-toplist li{margin:7px 0;line-height:1.5}
+
+  /* ── finding cards ──────────────────────────────────────────── */
+  .rp-finding{border:1px solid var(--border);border-left-width:4px;border-radius:12px;padding:18px 20px;
+    margin:16px 0;background:var(--panel);break-inside:avoid}
+  .rp-finding.s-Critical{border-left-color:var(--crit)}
+  .rp-finding.s-High{border-left-color:var(--high)}
+  .rp-finding.s-Medium{border-left-color:var(--med)}
+  .rp-finding.s-Low{border-left-color:var(--low)}
+  .rp-finding.s-Info{border-left-color:var(--info)}
+  .rp-fhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rp-fhead .fn{font-family:var(--font-head);font-weight:800;color:var(--muted);font-size:15px;
+    font-variant-numeric:tabular-nums}
+  .rp-fhead .ft{font-size:17px;font-weight:700;flex:1;font-family:var(--font-head);line-height:1.3}
+  .rp-cvss{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;
+    border:1px solid var(--border);white-space:nowrap}
+  .rp-cvss.s-Critical{color:var(--crit);background:var(--crit-bg);border-color:var(--crit)}
+  .rp-cvss.s-High{color:var(--high);background:var(--high-bg);border-color:var(--high)}
+  .rp-cvss.s-Medium{color:var(--med);background:var(--med-bg);border-color:var(--med)}
+  .rp-cvss.s-Low{color:var(--low);background:var(--low-bg);border-color:var(--low)}
+  .rp-cvss.s-Info{color:var(--info);background:var(--info-bg);border-color:var(--info)}
+  .rp-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;font-size:12.5px}
+  .rp-meta .m{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:4px 10px}
+  .rp-meta .m b{color:var(--muted);font-weight:700;text-transform:uppercase;font-size:10px;
+    letter-spacing:.5px;margin-right:6px}
+  .rp-meta .m code.inline{background:var(--panel)}
+
+  /* ── print ──────────────────────────────────────────────────── */
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff;color:#000}
+    .topbar,.noprint,.rp-nav,.toasts{display:none!important}
+    .report{border:none;box-shadow:none;max-width:100%;margin:0;border-radius:0}
+    .report .rp-body{padding:0}
+    .rp-cover{background:#fff;border-radius:0;padding:0 0 22px}
+    .rp-cover::after{display:none}
+    .rp-ov-card{background:#f6f8fb}
+    .report h2{page-break-after:avoid;border-color:#ccc}
+    .rp-finding{break-inside:avoid;page-break-inside:avoid;border-color:#ccc;border-left-color:#999}
+    .code{background:#f6f6f6;border-color:#ddd;color:#111}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="topbar noprint">
+  <a class="brand" href="/">
+    <img class="logo" src="/static/logo.png" alt="Netrik">
+    <span class="wm"><span class="wordmark">Netrik</span><span class="tagline">see beyond the network</span></span>
+  </a>
+  <a class="btn btn-ghost btn-sm" id="backLink" href="/">← dashboard</a>
+  <span id="wsTitle" class="mono" style="font-weight:700"></span>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" id="themeBtn">◐ Theme</button>
+  <button class="btn btn-primary btn-sm" id="copyMd">⧉ Copy as Markdown</button>
+  <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 Print / PDF</button>
+  <a class="btn btn-ghost btn-sm" id="dlMd" href="#">.md file</a>
+</div>
+<div class="container">
+  <div class="report" id="report"><div class="empty">Loading report…</div></div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/common.js"></script>
+<script src="/static/report.js"></script>
+</body>
+</html>

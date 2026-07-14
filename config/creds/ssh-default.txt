@@ -1,0 +1,10 @@
+root:root
+root:toor
+root:password
+root:admin
+admin:admin
+admin:password
+user:user
+test:test
+pi:raspberry
+ubuntu:ubuntu

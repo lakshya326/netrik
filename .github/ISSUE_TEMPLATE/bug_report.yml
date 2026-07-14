@@ -1,0 +1,133 @@
+name: "Bug report"
+description: "Report a defect in Netrik (parsing, a module, the engine, reporting, or the web dashboard)."
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Netrik** — *See Beyond the Network*.
+
+        Before filing, please:
+        - Search [existing issues](https://github.com/harsh-bothra/netrik/issues) to avoid duplicates.
+        - **Do not** report a security vulnerability here — see the security contact link on the "New issue" chooser.
+        - Netrik is a **detection/validation-only** framework. Please redact any real client IPs, hostnames, or credentials from your report.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Describe the bug"
+      description: "A clear and concise description of what the bug is."
+      placeholder: "e.g. The SMB module raises a traceback when the nmap file lists a host with no product/version fields."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Exact steps to trigger the bug. Include the full command line you ran (e.g. ./run.sh -i scan.gnmap ...). Redact real targets."
+      value: |
+        1. Run `./run.sh -i ...`
+        2. ...
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What you expected Netrik to do."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behavior"
+      description: "What actually happened, including the full error message or traceback if any."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area"
+      description: "Which part of Netrik is involved? (best guess)"
+      options:
+        - "Nmap parsing (core/parser.py)"
+        - "Module registry / dispatch (core/registry.py)"
+        - "A service or network module (modules/*.py)"
+        - "Concurrency / agents (core/status.py, core/agents.py)"
+        - "Reporting (core/reporter.py, report.md / findings.json)"
+        - "Nuclei pass (core/nuclei.py, core/nuclei_curate.py)"
+        - "Directory fuzzing (core/webfuzz.py)"
+        - "Go fast scanner / discover (go/netrik-scan)"
+        - "AI advisor (core/ai.py)"
+        - "Web dashboard (web/, ./run.sh serve)"
+        - "Launchers / install (run.sh, netrik, install.sh)"
+        - "Other / not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Netrik version"
+      description: "Release tag or git commit SHA you are running (e.g. output of `git rev-parse --short HEAD`)."
+      placeholder: "e.g. v0.1.0 or 1a2b3c4"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: "Operating system"
+      description: "OS and version."
+      placeholder: "e.g. Kali 2025.2, Ubuntu 24.04, macOS 14.5"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: "Python version"
+      description: "Output of `python3 --version` (Netrik requires Python 3.9+)."
+      placeholder: "e.g. Python 3.11.9"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: run-mode
+    attributes:
+      label: "Run mode"
+      description: "How were you running Netrik when the bug occurred?"
+      options:
+        - "In-process ThreadPool (default)"
+        - "Worker processes (--agents N)"
+        - "Web dashboard (./run.sh serve)"
+        - "Discover / Go scanner (./netrik discover)"
+        - "Screen session persistence (./netrik screen)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Relevant logs / output"
+      description: "Paste console output, tracebacks, or relevant report snippets. This is rendered as code, so no backticks are needed. Redact real IPs, hostnames, and credentials."
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: authorized-use
+    attributes:
+      label: "Authorized use acknowledgement"
+      description: "Netrik is for authorized engagements only."
+      options:
+        - label: "I confirm I am using Netrik only against systems I own or am explicitly authorized/contracted to test, and any data in this report has been redacted accordingly."
+          required: true

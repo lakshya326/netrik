@@ -1,0 +1,10 @@
+admin:admin
+admin:password
+admin:1234
+root:root
+ftp:ftp
+ftpuser:ftpuser
+anonymous:anonymous@example.com
+user:user
+test:test
+guest:guest

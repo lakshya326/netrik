@@ -1,0 +1,25 @@
+# Netrik build context excludes — keep the image lean and free of host state.
+# Runtime venvs, tool caches and the first-run marker are (re)generated inside
+# the image, so never copy the host's copies in.
+.venv*
+.tools
+.tmp
+.installed
+env.sh
+
+# Engagement / runtime output — may contain sensitive scan results.
+logs
+reports
+workspaces/*
+
+# Python + editor + OS cruft.
+__pycache__
+*.pyc
+.DS_Store
+node_modules
+
+# VCS metadata.
+.git
+
+# Prebuilt Go binary from the host — rebuilt in-image for the target platform.
+go/netrik-scan/netrik-scan

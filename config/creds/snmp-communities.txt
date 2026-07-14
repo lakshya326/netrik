@@ -1,0 +1,13 @@
+public
+private
+cisco
+manager
+community
+admin
+default
+read
+write
+snmp
+public@es0
+private@es0
+c0mmun1ty

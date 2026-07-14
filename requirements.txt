@@ -1,0 +1,10 @@
+# Python dependencies for netpentest (installed into a venv by install.sh)
+rich>=13.0
+PyYAML>=6.0
+defusedxml>=0.7
+Flask>=3.0          # web dashboard + scan runner (./run.sh serve)
+# Security tooling that ships as Python packages:
+ssh-audit>=3.0
+impacket>=0.11.0
+enum4linux-ng>=1.3
+smbmap>=1.10

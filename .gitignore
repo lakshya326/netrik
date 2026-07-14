@@ -1,0 +1,45 @@
+# ── Runtime / generated (not source) ──────────────────────────────────
+.venv/
+.venv-*/
+.tools/
+.tmp/
+.installed
+env.sh
+
+# ── Python ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ── Secrets / local config ────────────────────────────────────────────
+.env
+*.env
+config/local.yaml
+
+# ── Engagement data (per-run — may contain sensitive results) ─────────
+reports/*/
+workspaces/*/
+!workspaces/.gitkeep
+!reports/.gitkeep
+
+# ── Curated / downloaded nuclei templates (rebuilt by install.sh) ─────
+nuclei-templates/curated/
+
+# ── Go build artifact + session logs ──────────────────────────────────
+go/netrik-scan/netrik-scan
+logs/*.log
+!logs/.gitkeep
+
+# ── Editor / OS / tooling ─────────────────────────────────────────────
+.claude/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+**/.DS_Store
+node_modules/

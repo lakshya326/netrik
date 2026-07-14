@@ -1,0 +1,11 @@
+# Nmap broad-coverage sample for netpentest self-test
+Host: 10.20.0.5 (files.corp.local)	Status: Up
+Host: 10.20.0.5 (files.corp.local)	Ports: 21/open/tcp//ftp//vsftpd 2.3.4/, 22/open/tcp//ssh//OpenSSH 7.4/, 69/open/udp//tftp///, 111/open/tcp//rpcbind///, 873/open/tcp//rsync///, 2049/open/tcp//nfs///	Ignored State: closed
+Host: 10.20.0.10 (dc01.corp.local)	Status: Up
+Host: 10.20.0.10 (dc01.corp.local)	Ports: 53/open/tcp//domain//Microsoft DNS/, 88/open/tcp//kerberos-sec///, 135/open/tcp//msrpc///, 137/open/udp//netbios-ns///, 139/open/tcp//netbios-ssn///, 389/open/tcp//ldap///, 445/open/tcp//microsoft-ds///, 636/open/tcp//ldapssl///, 3389/open/tcp//ms-wbt-server///, 5985/open/tcp//wsman///	Ignored State: filtered
+Host: 10.20.0.20 (app01.corp.local)	Status: Up
+Host: 10.20.0.20 (app01.corp.local)	Ports: 25/open/tcp//smtp//Postfix/, 80/open/tcp//http//Apache 2.4.29/, 110/open/tcp//pop3///, 143/open/tcp//imap///, 161/open/udp//snmp//SNMPv1/, 443/open/tcp//https///, 8009/open/tcp//ajp13///, 8080/open/tcp//http-proxy///, 1099/open/tcp//java-rmi///, 7001/open/tcp//weblogic///	Ignored State: closed
+Host: 10.20.0.30 (data01.corp.local)	Status: Up
+Host: 10.20.0.30 (data01.corp.local)	Ports: 1433/open/tcp//ms-sql-s///, 1521/open/tcp//oracle-tns///, 3306/open/tcp//mysql///, 5432/open/tcp//postgresql///, 6379/open/tcp//redis///, 9200/open/tcp//elasticsearch///, 11211/open/tcp//memcached///, 27017/open/tcp//mongod///, 5984/open/tcp//couchdb///	Ignored State: closed
+Host: 10.20.0.40 (infra01.corp.local)	Status: Up
+Host: 10.20.0.40 (infra01.corp.local)	Ports: 123/open/udp//ntp///, 502/open/tcp//modbus///, 623/open/udp//asf-rmcp///, 1883/open/tcp//mqtt///, 2181/open/tcp//zookeeper///, 2375/open/tcp//docker///, 5672/open/tcp//amqp///, 6443/open/tcp//kubernetes///, 9100/open/tcp//jetdirect///, 5060/open/udp//sip///, 5555/open/tcp//adb///, 6000/open/tcp//x11///, 512/open/tcp//exec///, 3128/open/tcp//squid-http///, 4369/open/tcp//epmd///, 3632/open/tcp//distccd///, 4786/open/tcp//smart-install///	Ignored State: closed

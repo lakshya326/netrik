@@ -1,0 +1,9 @@
+# Nmap 7.94 scan initiated as: nmap -sV -oG sample.gnmap 10.10.10.0/24
+Host: 10.10.10.5 (ftp-server.corp.local)	Status: Up
+Host: 10.10.10.5 (ftp-server.corp.local)	Ports: 21/open/tcp//ftp//vsftpd 2.3.4/, 22/open/tcp//ssh//OpenSSH 7.4 (protocol 2.0)/, 445/open/tcp//microsoft-ds///	Ignored State: closed (997)
+Host: 10.10.10.10 (dc01.corp.local)	Status: Up
+Host: 10.10.10.10 (dc01.corp.local)	Ports: 53/open/tcp//domain//Microsoft DNS/, 88/open/tcp//kerberos-sec///, 135/open/tcp//msrpc//Microsoft Windows RPC/, 139/open/tcp//netbios-ssn///, 389/open/tcp//ldap//Microsoft Windows AD LDAP/, 445/open/tcp//microsoft-ds///, 3389/open/tcp//ms-wbt-server///	Ignored State: filtered (993)
+Host: 10.10.10.20 (web01.corp.local)	Status: Up
+Host: 10.10.10.20 (web01.corp.local)	Ports: 25/open/tcp//smtp//Postfix smtpd/, 80/open/tcp//http//Apache httpd 2.4.29/, 3306/open/tcp//mysql//MySQL 5.7.30/, 6379/open/tcp//redis//Redis key-value store 5.0.7/	Ignored State: closed (996)
+Host: 10.10.10.30 (legacy.corp.local)	Status: Up
+Host: 10.10.10.30 (legacy.corp.local)	Ports: 23/open/tcp//telnet///, 161/open/udp//snmp//SNMPv1 server/, 5900/open/tcp//vnc//VNC (protocol 3.8)/	Ignored State: closed (997)
